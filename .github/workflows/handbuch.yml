@@ -1,0 +1,23 @@
+name: Handbuch bauen
+on:
+  push:
+  pull_request:
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pandoc/actions/setup@v1
+      - name: HTML erzeugen
+        run: >-
+          pandoc handbuch.md -s --embed-resources
+          --fail-if-warnings -o handbuch.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: handbuch
+          path: handbuch.html
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DavidAnson/markdownlint-cli2-action@v25
