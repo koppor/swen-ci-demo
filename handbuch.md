@@ -10,5 +10,4 @@ Die MFA sieht die Absage im Kalender.
 ![Dialog zum Absagen](absage.png)
 
 ## Termin verschieben
-
 Ein Termin wird verschoben, indem er abgesagt und neu gebucht wird.
